@@ -2187,6 +2187,9 @@ class SystemController extends Controller
 
                 NotificacaoController::send_num_processo($inscricao->telefone1, $inscricao->email, $nome, $inscricao->codigo);
 
+                $registo->estado = 'em tratamento';
+                $registo->save();
+
                 return 'sucesso';
 
             }
@@ -2325,6 +2328,9 @@ class SystemController extends Controller
                     'user_id' => Auth::user()->id
                 ]);
 
+                $registo->estado = 'em tratamento';
+                $registo->save();
+
                 // se o número de estagiários for permitido
                 if ($conta_estagiarios <= 11) {
 
@@ -2386,13 +2392,14 @@ class SystemController extends Controller
                 // se o número de estagiários não for permitido
                 else if ($conta_estagiarios > 11) {
 
+                    $mensagem_not = "O seu patrono não poderá orientá-lo, uma vez que já atingiu o limite de 10 estagiários permitido.";
+
                     $inscricao->despacho = 'Indeferido';
                     $inscricao->data_despacho = $dataHoje;
                     $inscricao->estado = 'em tratamento';
                     $inscricao->data_remessa_cn = null;
+                    $inscricao->texto_despacho = $mensagem_not;
                     $inscricao->save();
-
-                    $mensagem_not = "O seu patrono não poderá orientá-lo, uma vez que já atingiu o limite de 10 estagiários permitido.";
 
                     try {
 
@@ -2415,6 +2422,8 @@ class SystemController extends Controller
                 return 'sucesso';
 
             }
+
+
 
         }
 

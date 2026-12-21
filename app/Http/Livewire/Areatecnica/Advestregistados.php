@@ -9,6 +9,7 @@ class Advestregistados extends Component
 {
 
     public $categoria_p;
+    public $lista = array();
 
     public function mount($categoria)
     {

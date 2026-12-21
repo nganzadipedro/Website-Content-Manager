@@ -46,6 +46,9 @@ Route::group(['middleware' => 'guest'], function () {
     Route::get('/testa-doc/{hash}', 'Controllers\DocumentoassistenciaController@documento_assistencia');
     Route::get('/register-member', 'Controllers\UserController@register_member');
 
+    Route::get('/envia-sms', 'Controllers\UserController@enviaSMS');
+    Route::get('/resolve', 'Controllers\RegistoEntradaController@resolve_pendentes');
+
     Route::get('/defesaoficiosa/solicitar', 'Controllers\WebsiteController@defesa_oficiosa');
     Route::get('/corrigirpatrono', 'Controllers\WebsiteController@corrigir_patrono');
     Route::get('/consultar-processo', 'Controllers\WebsiteController@consultar_processo');

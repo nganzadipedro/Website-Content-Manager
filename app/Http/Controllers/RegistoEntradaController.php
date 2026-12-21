@@ -8,6 +8,7 @@ use App\Models\Denuncia;
 use App\Models\Documentoaj;
 use App\Models\Estagiariospatrono;
 use App\Models\Galeria;
+use App\Models\Inscricaoadvogado;
 use App\Models\Mensagem;
 use App\Models\Noticia;
 use App\Models\Patrono;
@@ -56,6 +57,27 @@ class RegistoEntradaController extends Controller
         }
 
         return 'sucesso';
+    }
+
+    public function resolve_pendentes()
+    {
+        $lista_pendentes = Registoentrada::where('estado', 'pendente')
+            ->where('tipo_processo_id', 3)
+            ->where('encaminhado', 'Área Técnica')->orderBy('id', 'asc')->get();
+
+        foreach ($lista_pendentes as $registo) {
+            $inscricao = Inscricaoadvogado::where('registo_entrada_id', $registo->id)->first();
+            if ($inscricao) {
+                $registo->estado = 'em tratamento';
+                $registo->save();
+
+                if ($inscricao->estado == 'remetido ao CN') {
+                    $registo->estado = 'deferido';
+                    $registo->save();
+                }
+            }
+
+        }
     }
 
 }

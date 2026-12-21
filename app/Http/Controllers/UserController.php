@@ -9,6 +9,7 @@ use App\Models\Fio\Avaliacaoaluno;
 use App\Models\Fio\Pagamento;
 use App\Models\Fio\Actividadesistema;
 use App\Models\Inscricaoadvogado;
+use App\Models\Platform\Advogado;
 use App\Models\Registoentrada;
 use Hash;
 use Illuminate\Http\Request;
@@ -179,6 +180,65 @@ class UserController extends Controller
 
         dd($res);
 
+
+    }
+
+    public function enviaSMS()
+    {
+        dd('erro');
+
+        $vet_naoenviar = [
+            7678,
+            6662,
+            5219,
+            7782,
+            7807,
+            7980,
+            7778,
+            7823,
+            5082,
+            4081,
+            6109,
+            7062,
+            5728,
+            6294,
+            8024,
+            7560,
+            7550
+        ];
+
+        $lista_advogados = Advogado::join('pessoa', 'pessoa.id', 'app_advogado.pessoa_id')
+            ->where('app_advogado.estado', 'Aguarda Cerimónia')
+            ->where('app_advogado.categoria', 'Estagiario')
+            ->where('app_advogado.presenca_cerimonia', 'Ausente')
+            ->orderBy('pessoa.nome')
+            ->select('app_advogado.*', 'pessoa.id as id_pessoa')
+            ->get();
+
+        $obsms = new OmbalaController();
+
+        foreach ($lista_advogados as $item) {
+
+            set_time_limit(0);
+
+            if (in_array($item->id, $vet_naoenviar)) {
+                // dd('está no vetor' . $item->id);
+            } else {
+
+                $telefone = $item->getpessoa->telefone1;
+                $nome = $item->getpessoa->nome;
+                // $telefone = 930441268;
+                $texto_mensagem = "COMUNICADO: Entrega Extraordinária de Cédulas Profissionais\n\nInforma-se aos Advogados Estagiários ausentes nas cerimónias anteriores que será realizada uma cerimónia extraordinária (data e local a anunciar).\n\nOs interessados devem confirmar presença em até 72 horas pelo contacto 921 148 148 ou presencialmente no Conselho, sob pena de não inclusão.";
+
+                if ($telefone != "" && $telefone != null) {
+                    $obsms->enviarMensagem($telefone, $texto_mensagem);
+                    echo 'enviou mensagem ao ' . $nome;
+                } else {
+                    echo 'não enviou mensagem ao ' . $nome . ' por não ter número de telefone associado';
+                }
+            }
+
+        }
 
     }
 

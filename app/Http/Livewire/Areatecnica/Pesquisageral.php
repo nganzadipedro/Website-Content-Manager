@@ -60,6 +60,10 @@ class Pesquisageral extends Component
 
         foreach ($result as $item) {
 
+            if ($item->getregistoentrada == null) {
+                dd($item);
+            }
+
             $linha = [];
             $linha[0] = $item->codigo;
             $linha[1] = $item->getregistoentrada->proveniencia;
