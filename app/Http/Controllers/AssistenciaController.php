@@ -253,4 +253,29 @@ class AssistenciaController extends Controller
         return Advogadoatribuido::where('registo_entrada_id', $id_registo)->count();
     }
 
+    public function assistance_informations_update(Request $request)
+    {
+
+        $pedido = Pedidoassistencia::where('hash', $request->pedido_assistencia_id)->first();
+
+        if ($pedido) {
+
+            $pedido->requerente = $request->nome_requerente;
+            $pedido->advogado_substituido = $request->advogados_substituidos;
+            $pedido->insitituicao_copia = $request->instituicao_copia;
+            $pedido->save();
+
+        }
+        else{
+            return 'nao encontrado';
+        }
+
+        $msg = "Pedido de assistência actualizado pela Secretaria.";
+        ActividadesistemaController::inserir(Auth::id(), $msg, 'registo-entrada', $pedido->registo_entrada_id);
+        ActividadesistemaController::inserir(Auth::id(), "Actualizou as informações do pedido de assistência jurídica ($pedido->id)", 'user', $pedido->id);
+
+        return 'sucesso';
+
+    }
+
 }

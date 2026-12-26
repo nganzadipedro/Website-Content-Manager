@@ -3250,6 +3250,10 @@ class SystemController extends Controller
             }
         }
 
+        if ($inscricao_adv->tipo_processo_id == 2) {
+            // processo para verificar se tem patrono associado e remover da lista do patrono
+        }
+
         // notifica o advogado por SMS
         $obmsg = new OmbalaController();
         $ob = new MailController();

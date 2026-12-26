@@ -152,6 +152,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('system/getLinhaEstagiariosPatrono/{id}', 'Controllers\SystemController@getLinhaEstagiariosPatrono');
     Route::get('system/getDetalhesProcesso/{id_registo}', 'Controllers\SystemController@getDetalhesProcesso');
 
+    Route::get('system/getInscricaoByCodigo/{id_registo}', 'Controllers\InscricaoAdvogadoController@getInscricaoByCodigo');
+    Route::post('system/caso-especial/insert', 'Controllers\InscricaoAdvogadoController@insertCasoEspecial');
+    Route::post('system/assistance-information/update', 'Controllers\AssistenciaController@assistance_informations_update');
+
     Route::post('system/relatorio', 'Controllers\AdvogadoController@export_pdf_relatorio_area_tecnica');
     Route::post('system/emitir-documento/post', 'Controllers\AssistenciaController@emitir_documento_post');
     Route::post('system/emitir-documento-substituicao/post', 'Controllers\AssistenciaController@emitir_documento_substituicao_post');
@@ -316,6 +320,7 @@ Route::group(['middleware' => 'auth'], function () {
                 Route::get('/generate/report', 'Livewire\Secretaria\Gerarrelatorio')->name('generate_report');
 
                 Route::get('/list/assistance', 'Livewire\Areatecnica\Ajpendentes')->name('listar_pedidos_pendentes');
+                Route::get('/list/special-cases', 'Livewire\Areatecnica\Listarcasosespeciais')->name('listar_casos_especiais');
                 Route::get('/list/responsed', 'Livewire\Areatecnica\Ajdeferidos')->name('listar_pedidos_deferidos');
                 Route::get('/list/assistance/archived', 'Livewire\Areatecnica\Ajarquivados')->name('listar_pedidos_arquivados');
 

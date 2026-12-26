@@ -54,6 +54,7 @@ class Inscricaoadvogado extends Model
         'cedula_patrono',
         'num_bilhete',
         'patrono_id',
+        'ecaso_especial',
         'municipio_id'
     ];
 

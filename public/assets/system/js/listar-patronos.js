@@ -4,7 +4,13 @@ $(document).on('click', '.btn-detalhes', function (e) {
     e.preventDefault(); // se for link, evita redirecionamento
     const id = $(this).data('id'); // forma jQuery de pegar data-id
 
-    fetch(`/system/getEstagiariosPatrono/${id}`)
+    carregaEstagiarios(id);
+
+});
+
+function carregaEstagiarios(id_patrono) {
+
+    fetch(`/system/getEstagiariosPatrono/${id_patrono}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error('Erro na requisição');
@@ -25,7 +31,7 @@ $(document).on('click', '.btn-detalhes', function (e) {
                 linha = '';
 
                 if (item.estado == 'frequenta') {
-                    
+
                     fetch(`/system/getLinhaEstagiariosPatrono/${item.id}`)
                         .then(response => {
                             if (!response.ok) {
@@ -42,7 +48,7 @@ $(document).on('click', '.btn-detalhes', function (e) {
                                 <td>${data2.nome + ' (' + data2.categoria + ')'}</td>
                                 <td>${data2.cedula}</td>
                                 <td>${item.estado}</td>
-                                <td><a title="remover" data-id="${item.id}" style="cursor: pointer;"
+                                <td><a title="remover" data-id="${item.id}" data-patronoid="${id_patrono}" style="cursor: pointer;"
                                                 class="btn-remover badge bg-red-lt">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -72,12 +78,14 @@ $(document).on('click', '.btn-detalhes', function (e) {
             console.error('Erro:', error);
         });
 
-});
+
+}
 
 $(document).on('click', '.btn-remover', function () {
 
     // Pega o data-id do <a> clicado
     let id = $(this).data('id');
+    let patronoid = $(this).data('patronoid');
 
     const formData = new FormData();
 
@@ -117,7 +125,7 @@ $(document).on('click', '.btn-remover', function () {
                             timer: 3000
                         });
 
-                        window.location.reload();
+                        carregaEstagiarios(patronoid);
                     }
                 },
                 error: function (error) {

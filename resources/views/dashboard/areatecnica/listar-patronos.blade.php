@@ -88,7 +88,7 @@
                 </div>
                 <div class="modal-body">
 
-                    <div class="row"">
+                    <div class="row">
 
                     <div class="table-responsive">
                             <table id="myTable2" class="table card-table table-vcenter text-nowrap datatable">

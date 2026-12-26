@@ -10,6 +10,8 @@ class Mapadistribuicao extends Component
 {
 
     public $categoria_p;
+     public $lista = array();
+     public $lista_conselheiros = array();
 
     public function mount($categoria)
     {
@@ -23,6 +25,7 @@ class Mapadistribuicao extends Component
             $this->lista_conselheiros = User::where('permissao_id', 5)->get();
             $this->lista = Inscricaoadvogado::where('tipo_processo_id', 2)
                 ->where('estado_distribuicao', 'Por Distribuir')
+                ->where('ecaso_especial', 'Não')
                 ->orderBy('id', 'desc')->get();
             return view('dashboard.areatecnica.mapa-distribuicao')->extends('layouts-new.app')->section('content');
         } else if ($this->categoria_p == 'stage-two') {
@@ -33,6 +36,7 @@ class Mapadistribuicao extends Component
                 // ->where('estado_distribuicao', 'Distribuido')
                 //  ->whereNull('data_levantamento_comissao_etica')
                 ->Where('estado', 'análise de conselheiro')
+                ->where('ecaso_especial', 'Não')
                 ->whereNull('despacho')
                 ->orderBy('id', 'desc')->get();
 
@@ -45,6 +49,7 @@ class Mapadistribuicao extends Component
                 // ->whereNotNull('data_levantamento_comissao_etica')
                 // ->whereNull('data_entrega_comissao_etica')
                 ->where('estado', 'análise comissão de ética')
+                ->where('ecaso_especial', 'Não')
                 ->whereNull('despacho')
                 ->orderBy('id', 'desc')->get();
 

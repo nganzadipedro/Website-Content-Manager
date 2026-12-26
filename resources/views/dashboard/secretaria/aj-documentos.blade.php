@@ -42,21 +42,34 @@
                                                 <td>{{$item->getregisto->gettipoprocesso->descricao}}</td>
                                                 <td>{{$item->getregisto->proveniencia}}</td>
                                                 <td>
-                                                    @if (Auth::user()->id == 1)
-                                                        <a href="{{ route('system.secretaria.atribuir_advogado', $item->getregisto->hash) }}"
-                                                            class="badge bg-blue-lt" title="Alterar Indicação">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                                class="icon icon-tabler icons-tabler-outline icon-tabler-switch-2">
-                                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                                <path d="M3 17h5l1.67 -2.386m3.66 -5.227l1.67 -2.387h6" />
-                                                                <path d="M18 4l3 3l-3 3" />
-                                                                <path d="M3 7h5l7 10h6" />
-                                                                <path d="M18 20l3 -3l-3 -3" />
-                                                            </svg>
-                                                        </a>
-                                                    @endif
+                                                    <a href="{{ route('system.secretaria.atribuir_advogado', $item->getregisto->hash) }}"
+                                                        class="badge bg-blue-lt" title="Alterar Indicação">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                            class="icon icon-tabler icons-tabler-outline icon-tabler-switch-2">
+                                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                            <path d="M3 17h5l1.67 -2.386m3.66 -5.227l1.67 -2.387h6" />
+                                                            <path d="M18 4l3 3l-3 3" />
+                                                            <path d="M3 7h5l7 10h6" />
+                                                            <path d="M18 20l3 -3l-3 -3" />
+                                                        </svg>
+                                                    </a>
+                                                    <a data-id="{{ $item->hash }}"
+                                                        data-insitituicao="{{ $item->insitituicao_copia }}"
+                                                        data-advogadosubst="{{ $item->advogado_substituido }}"
+                                                        data-requerente="{{ $item->requerente }}"
+                                                        data-codigo="{{ $item->codigo }}" title="Editar Registo"
+                                                        class="badge bg-yellow-lt editar" style="cursor: pointer;">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                            stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                                                            class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+                                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                            <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+                                                            <path d="M13.5 6.5l4 4" />
+                                                        </svg>
+                                                    </a>
                                                     <a data-id="{{ $item->hash }}" class="btn-preview badge bg-green-lt"
                                                         title="Visualizar Documento" style="cursor: pointer;">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -99,6 +112,64 @@
             </div>
         </div>
     </div>
+
+    <div class="modal modal-blur fade" id="modal-editar-informacoes" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Informações</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    @csrf
+
+                    <input type="hidden" id="pedido_assistencia_id" value="">
+
+                    <div class="row mb-3">
+                        <div class="col-md-12 col-lg-12 col-12 col-xs-12">
+                            <label class="form-label" for="codigo_processo">Código Processo</label>
+                            <input type="text" disabled maxlength="200" value="" class="form-control"
+                                id="codigo_processo">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12 col-lg-12 col-12 col-xs-12">
+                            <label class="form-label" for="nome_requerente">Nome Requerente</label>
+                            <input type="text" maxlength="200" value="" class="form-control"
+                                id="nome_requerente">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12 col-lg-12 col-12 col-xs-12">
+                            <label class="form-label" for="advogados_substituidos">Advogados Substituídos</label>
+                            <input type="text" maxlength="200" value="" class="form-control"
+                                id="advogados_substituidos">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12 col-lg-12 col-12 col-xs-12">
+                            <label class="form-label" for="instituicao_copia">Instituição em Cópia</label>
+                            <input type="text" maxlength="200" value="" class="form-control"
+                                id="instituicao_copia">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="col-lg-12 col-12">
+                        <a id="btn-editar-informacoes" class="btn btn-success mt-4">Salvar</a>
+                        <a id="btn-cancelar" class="btn btn-danger mt-4">Cancelar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 </div>
 
 @section('script-aux')

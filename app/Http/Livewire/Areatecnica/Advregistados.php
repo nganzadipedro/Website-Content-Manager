@@ -11,6 +11,7 @@ class Advregistados extends Component
 
     public $lista_conselheiros;
     public $categoria_p;
+    public $lista = array();
 
     public function mount($categoria)
     {
@@ -22,12 +23,14 @@ class Advregistados extends Component
             $this->lista_conselheiros = User::where('permissao_id', 5)->get();
             $this->lista = Inscricaoadvogado::where('tipo_processo_id', 2)
                 ->where('despacho', 'Indeferido')
+                ->where('ecaso_especial', 'Não')
                 ->orderBy('id', 'desc')->get();
         } else {
             $this->categoria_p = 'Sobre a mesa do Presidente';
             $this->lista_conselheiros = User::where('permissao_id', 5)->get();
             $this->lista = Inscricaoadvogado::where('tipo_processo_id', 2)
                 ->where('estado', 'Sobre a mesa do Presidente')
+                ->where('ecaso_especial', 'Não')
                 ->orderBy('id', 'desc')->get();
 
         }

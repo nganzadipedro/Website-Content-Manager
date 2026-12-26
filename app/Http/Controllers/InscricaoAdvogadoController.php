@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Casoespecial;
 use App\Models\Inscricaoadvogado;
 use App\Models\Registoentrada;
 use Auth;
 use Illuminate\Http\Request;
+use Str;
 
 class InscricaoAdvogadoController extends Controller
 {
@@ -94,6 +96,50 @@ class InscricaoAdvogadoController extends Controller
             }
         }
 
+    }
+
+    public function getInscricaoByCodigo($id_registo)
+    {
+
+        $referencia = str_replace("-", "/", $id_registo);
+        $inscricao = Inscricaoadvogado::with([
+            'getregistoentrada'
+        ])
+            ->where('codigo', $referencia)
+            ->where('ecaso_especial', 'Não')
+            ->first();
+
+        if ($inscricao) {
+            return [
+                'success' => true,
+                'data' => $inscricao
+            ];
+        } else {
+            return [
+                'success' => false,
+                'data' => null
+            ];
+        }
+    }
+
+    public function insertCasoEspecial(Request $request)
+    {
+
+        $inscricao = Inscricaoadvogado::find($request->inscricao_id);
+        $casoe = Casoespecial::create([
+            'hash' => Str::uuid(),
+            'observacao' => $request->observacao,
+            'user_id' => Auth::id(),
+            'registo_entrada_id' => $inscricao->registo_entrada_id,
+            'inscricao_id' => $inscricao->id,
+            'advogado_id' => null,
+            'estado' => 'ativo',
+        ]);
+
+        $inscricao->ecaso_especial = 'Sim';
+        $inscricao->save();
+
+        return 'sucesso';
     }
 
 }

@@ -23,6 +23,7 @@ class Advestregistados extends Component
             $this->lista = Inscricaoadvogado::join('registo_entrada', 'registo_entrada.id', 'inscricao_advogado.registo_entrada_id')
                 ->where('inscricao_advogado.tipo_processo_id', 3)
                 ->where('inscricao_advogado.acto_pretendido', 'Indicação de Patrono')
+                ->where('inscricao_advogado.ecaso_especial', 'Não')
                 ->whereNull('inscricao_advogado.data_remessa_cn')
                 ->select('inscricao_advogado.*')
                 ->orderBy('registo_entrada.proveniencia', 'asc')->get();
@@ -33,6 +34,7 @@ class Advestregistados extends Component
             $this->lista = Inscricaoadvogado::join('registo_entrada', 'registo_entrada.id', 'inscricao_advogado.registo_entrada_id')
                 ->where('inscricao_advogado.tipo_processo_id', 3)
                 ->where('inscricao_advogado.estado', 'Sobre a mesa do Presidente')
+                 ->where('inscricao_advogado.ecaso_especial', 'Não')
                 ->where('inscricao_advogado.acto_pretendido', '!=', 'Indicação de Patrono')
                 ->whereNull('inscricao_advogado.data_remessa_cn')
                 ->select('inscricao_advogado.*')
@@ -45,6 +47,7 @@ class Advestregistados extends Component
                 ->where('inscricao_advogado.tipo_processo_id', 3)
                 ->where('inscricao_advogado.despacho', $this->categoria_p)
                 ->where('inscricao_advogado.acto_pretendido', '!=', 'Indicação de Patrono')
+                 ->where('inscricao_advogado.ecaso_especial', 'Não')
                 ->whereNull('inscricao_advogado.data_remessa_cn')
                 ->select('inscricao_advogado.*')
                 ->orderBy('registo_entrada.proveniencia', 'asc')->get();

@@ -7,6 +7,8 @@ use Livewire\Component;
 
 class Listacn extends Component
 {
+
+    public $lista = array();
     public function render()
     {
 
