@@ -21,6 +21,7 @@ class Casoespecial extends Model
         'registo_entrada_id',
         'inscricao_id',
         'advogado_id',
+        'tipo_caso',
         'estado'
     ];
 

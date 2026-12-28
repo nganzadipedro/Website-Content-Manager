@@ -28,7 +28,7 @@
                                     <path d="M8 3v4" />
                                     <path d="M4 11h16" />
                                     <path d="M15 19l2 2l4 -4" />
-                                </svg> Adicionar Processo de Inscrição</a>
+                                </svg> Adicionar Processo</a>
                         </div>
                     </div>
                 </div>
@@ -98,14 +98,22 @@
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Adicionar Processo de Inscrição</h5>
+                    <h5 class="modal-title">Adicionar Processo</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     @csrf
                     <div class="row">
-                        <div class=" col-md-12 col-lg-12 col-12 col-xs-12">
-                            <label for="num_processo" class="form-label">Nº Processo</label>
+                        <div class=" col-md-6 col-lg-6 col-12 col-xs-12">
+                            <label for="tipo_caso" class="form-label">Tipo</label>
+                            <select name="tipo_caso" id="tipo_caso" class="form-select">
+                                <option value="processo_inscricao" selected>Processo de Inscrição</option>
+                                <option value="cedula_advogado">Cédula de Advogado</option>
+                                <option value="cedula_estagiario">Cédula de Advogado Estagiário</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-6 col-12 col-xs-12">
+                            <label for="num_processo" class="form-label">Nº Processo / Nº Cédula</label>
                             <input type="text" class="form-control" name="num_processo" id="num_processo">
                         </div>
                     </div>

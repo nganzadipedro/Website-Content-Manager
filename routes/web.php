@@ -152,7 +152,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('system/getLinhaEstagiariosPatrono/{id}', 'Controllers\SystemController@getLinhaEstagiariosPatrono');
     Route::get('system/getDetalhesProcesso/{id_registo}', 'Controllers\SystemController@getDetalhesProcesso');
 
-    Route::get('system/getInscricaoByCodigo/{id_registo}', 'Controllers\InscricaoAdvogadoController@getInscricaoByCodigo');
+    Route::get('system/getInscricaoByCodigo/{tipo_caso}/{id_registo}', 'Controllers\InscricaoAdvogadoController@getInscricaoByCodigo');
     Route::post('system/caso-especial/insert', 'Controllers\InscricaoAdvogadoController@insertCasoEspecial');
     Route::post('system/assistance-information/update', 'Controllers\AssistenciaController@assistance_informations_update');
 

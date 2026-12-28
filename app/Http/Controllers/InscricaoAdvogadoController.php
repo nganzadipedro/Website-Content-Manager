@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Casoespecial;
 use App\Models\Inscricaoadvogado;
+use App\Models\Platform\Advogado;
 use App\Models\Registoentrada;
 use Auth;
 use Illuminate\Http\Request;
@@ -98,46 +99,107 @@ class InscricaoAdvogadoController extends Controller
 
     }
 
-    public function getInscricaoByCodigo($id_registo)
+    public function getInscricaoByCodigo($tipo_caso, $id_registo)
     {
 
         $referencia = str_replace("-", "/", $id_registo);
-        $inscricao = Inscricaoadvogado::with([
-            'getregistoentrada'
-        ])
-            ->where('codigo', $referencia)
-            ->where('ecaso_especial', 'Não')
-            ->first();
+        if ($tipo_caso == 'processo_inscricao') {
+            $inscricao = Inscricaoadvogado::with([
+                'getregistoentrada'
+            ])
+                ->where('codigo', $referencia)
+                ->where('ecaso_especial', 'Não')
+                ->first();
 
-        if ($inscricao) {
-            return [
-                'success' => true,
-                'data' => $inscricao
-            ];
+            if ($inscricao) {
+                return [
+                    'success' => true,
+                    'data' => $inscricao
+                ];
+            } else {
+                return [
+                    'success' => false,
+                    'data' => null
+                ];
+            }
+        } else if ($tipo_caso == 'cedula_advogado') {
+            $advogado = Advogado::with([
+                'getpessoa'
+            ])
+                ->where('ecaso_especial', 'Não')
+                ->where('num_associado', $referencia)->first();
+            if ($advogado) {
+                return [
+                    'success' => true,
+                    'data' => $advogado
+                ];
+            } else {
+                return [
+                    'success' => false,
+                    'data' => null
+                ];
+            }
+        } else if ($tipo_caso == 'cedula_estagiario') {
+            $advogado = Advogado::with([
+                'getpessoa'
+            ])
+                ->where('ecaso_especial', 'Não')
+                ->where('num_estagiario', $referencia)->first();
+            if ($advogado) {
+                return [
+                    'success' => true,
+                    'data' => $advogado
+                ];
+            } else {
+                return [
+                    'success' => false,
+                    'data' => null
+                ];
+            }
         } else {
             return [
                 'success' => false,
                 'data' => null
             ];
         }
+
+
     }
 
     public function insertCasoEspecial(Request $request)
     {
 
-        $inscricao = Inscricaoadvogado::find($request->inscricao_id);
-        $casoe = Casoespecial::create([
-            'hash' => Str::uuid(),
-            'observacao' => $request->observacao,
-            'user_id' => Auth::id(),
-            'registo_entrada_id' => $inscricao->registo_entrada_id,
-            'inscricao_id' => $inscricao->id,
-            'advogado_id' => null,
-            'estado' => 'ativo',
-        ]);
+        if ($request->tipo_caso == 'processo_inscricao') {
+            $inscricao = Inscricaoadvogado::find($request->inscricao_id);
+            $casoe = Casoespecial::create([
+                'hash' => Str::uuid(),
+                'observacao' => $request->observacao,
+                'user_id' => Auth::id(),
+                'registo_entrada_id' => $inscricao->registo_entrada_id,
+                'inscricao_id' => $inscricao->id,
+                'advogado_id' => null,
+                'tipo_caso' => $request->tipo_caso,
+                'estado' => 'ativo',
+            ]);
 
-        $inscricao->ecaso_especial = 'Sim';
-        $inscricao->save();
+            $inscricao->ecaso_especial = 'Sim';
+            $inscricao->save();
+        } else {
+            $advogado = Advogado::find($request->inscricao_id);
+            $casoe = Casoespecial::create([
+                'hash' => Str::uuid(),
+                'observacao' => $request->observacao,
+                'user_id' => Auth::id(),
+                'registo_entrada_id' => null,
+                'inscricao_id' => null,
+                'advogado_id' => $advogado->id,
+                'tipo_caso' => $request->tipo_caso,
+                'estado' => 'ativo',
+            ]);
+
+            $advogado->ecaso_especial = 'Sim';
+            $advogado->save();
+        }
 
         return 'sucesso';
     }
